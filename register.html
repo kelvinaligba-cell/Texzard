@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - Texzard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+        <div class="toast-icon">✓</div>
+
+        <div class="toast-content">
+            <h3 id="toastTitle">Success!</h3>
+            <p id="toastMessage"></p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="logo">⚡</div>
+
+        <h1>Create Account</h1>
+
+        <p class="tagline">Join Texzard today</p>
+
+        <form id="registerForm">
+
+            <input
+                id="fullname"
+                type="text"
+                placeholder="Full Name"
+                required
+            >
+
+            <!-- NEW USERNAME FIELD -->
+            <input
+                id="username"
+                type="text"
+                placeholder="Choose a Username (e.g. kelvin123)"
+                minlength="3"
+                maxlength="20"
+                pattern="[A-Za-z0-9_]+"
+                title="Username must contain only letters, numbers, and underscores."
+                required
+            >
+
+            <input
+                id="email"
+                type="email"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Password"
+                required
+            >
+
+            <input
+                id="confirmPassword"
+                type="password"
+                placeholder="Confirm Password"
+                required
+            >
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            <a href="login.html">
+                Already have an account? Login
+            </a>
+        </div>
+
+    </div>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>

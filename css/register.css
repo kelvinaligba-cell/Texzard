@@ -1,0 +1,231 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body{
+    font-family:'Inter',sans-serif;
+    background:linear-gradient(135deg,#202020,#0d4d3a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+    color:white;
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.container{
+    width:450px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    animation:fadeIn .8s ease;
+}
+
+/* ==========================
+   LOGO
+========================== */
+
+.logo{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+h1{
+    font-family:'Poppins',sans-serif;
+    font-size:42px;
+    color:#39FF88;
+    margin-bottom:10px;
+}
+
+.tagline{
+    color:#cccccc;
+    margin-bottom:25px;
+}
+
+/* ==========================
+   INPUTS
+========================== */
+
+input{
+    width:100%;
+    padding:16px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:15px;
+    background:#20342d;
+    color:white;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus{
+    box-shadow:0 0 0 2px #39FF88;
+}
+
+input:hover{
+    background:#28443b;
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#39FF88;
+    color:#111;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 15px 35px rgba(57,255,136,.45);
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+/* ==========================
+   LINK
+========================== */
+
+a{
+    color:#39FF88;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+/* ==========================
+   FOOTER LINK
+========================== */
+
+.login-link{
+    margin-top:25px;
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* ==============================
+   TEXZARD CUSTOM NOTIFICATIONS
+============================== */
+
+.toast-notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 350px;
+    max-width: calc(100% - 40px);
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px;
+
+    background: rgba(13, 45, 32, 0.96);
+    border: 1px solid rgba(57, 255, 136, 0.4);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(57, 255, 136, 0.08);
+
+    backdrop-filter: blur(15px);
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(120%);
+
+    transition: all 0.45s ease;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.toast-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(57, 255, 136, 0.15);
+    border: 1px solid #39FF88;
+    border-radius: 50%;
+
+    color: #39FF88;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.toast-content h3 {
+    color: #39FF88;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.toast-content p {
+    color: #d1e8d9;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .toast-notification {
+        top: 15px;
+        right: 15px;
+        width: calc(100% - 30px);
+    }
+}

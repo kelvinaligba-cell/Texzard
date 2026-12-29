@@ -1,0 +1,142 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #202020, #0d4d3a);
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(57, 255, 136, 0.25);
+    border-radius: 22px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.logo {
+    font-size: 45px;
+    margin-bottom: 15px;
+    color: #39FF88;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: #b7c9bf;
+    margin-bottom: 30px;
+}
+
+.email-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.instruction {
+    color: #c5d5cc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.user-email {
+    color: #39FF88;
+    font-weight: 600;
+    margin: 10px 0 25px;
+    word-break: break-word;
+}
+
+#verificationCode {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid rgba(57, 255, 136, 0.3);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(0, 0, 0, 0.25);
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#verificationCode:focus {
+    border-color: #39FF88;
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.2);
+}
+
+#verificationCode::placeholder {
+    color: #64786c;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #39FF88;
+    color: #092c1b;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #20e976;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#message {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.back-link {
+    margin-top: 25px;
+}
+
+.back-link a {
+    color: #39FF88;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 35px 22px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}

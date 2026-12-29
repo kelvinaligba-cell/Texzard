@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - Texzard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/verify.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">⚡</div>
+
+        <h1>Verify Your Email</h1>
+
+        <p class="tagline">One last step to join Texzard!</p>
+
+        <div class="email-icon">✉</div>
+
+        <p class="instruction">
+            We've sent a 6-digit verification code to:
+        </p>
+
+        <p id="userEmail" class="user-email"></p>
+
+        <form id="verifyForm">
+
+            <input
+                id="verificationCode"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                placeholder="000000"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <button type="submit" id="verifyButton">
+                Verify Email
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="back-link">
+            <a href="register.html">Back to registration</a>
+        </div>
+
+    </div>
+
+    <script src="js/verify.js"></script>
+
+</body>
+</html>

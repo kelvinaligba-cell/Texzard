@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Texzard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <!-- TEXZARD NOTIFICATION -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+        <div class="toast-icon">✓</div>
+
+        <div class="toast-content">
+            <h3 id="toastTitle">Welcome!</h3>
+            <p id="toastMessage"></p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="logo">⚡</div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="tagline">
+            Login to Texzard
+        </p>
+
+        <form id="loginForm">
+
+            <input
+                id="email"
+                type="email"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Password"
+                required
+            >
+
+            <button class="primary" type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="register.html">
+            Don't have an account? Register
+        </a>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script type="module" src="js/login.js"></script>
+
+</body>
+</html>
