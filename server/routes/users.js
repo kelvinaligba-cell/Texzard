@@ -3,10 +3,17 @@ const express = require("express");
 const router = express.Router();
 
 const db = require("../database");
+const authenticateToken = require("../middleware/auth");
 
+// ======================================
 // SEARCH USERS BY USERNAME
-router.get("/search", async (req, res) => {
+// JWT PROTECTED
+// ======================================
+
+router.get("/search", authenticateToken, async (req, res) => {
+
     try {
+
         const username = (req.query.username || "").trim();
 
         if (username.length < 2) {
@@ -22,23 +29,27 @@ router.get("/search", async (req, res) => {
             `SELECT id, fullname, username, profile_picture, status
              FROM users
              WHERE username LIKE ?
+             AND id != ?
              LIMIT 20`,
-            [searchTerm]
+            [searchTerm, req.user.id]
         );
 
-        res.json({
+        return res.json({
             success: true,
             users
         });
 
     } catch (error) {
+
         console.error("User search error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             message: "Unable to search users."
         });
+
     }
+
 });
 
 module.exports = router;

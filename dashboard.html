@@ -6,7 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Texzard Dashboard</title>
+    <meta name="theme-color" content="#101b16">
+    <meta name="description" content="Texzard — Connect. Chat. Share.">
+
+    <title>Texzard | Messages</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
@@ -15,109 +23,187 @@
 
 <div class="app">
 
-    <!-- LEFT PANEL -->
-    <div class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-        <header>
-            <div class="brand">⚡ Texzard</div>
+        <!-- BRAND HEADER -->
+        <header class="sidebar-header">
 
-            <div class="icons">
-                🔔 😊
+            <a href="home.html" class="brand">
+                <span class="brand-icon">ϟ</span>
+                <span>Texzard</span>
+            </a>
 
-                <button id="logoutButton" class="logout-button" type="button">
-                    <span>↪</span>
-                    Logout
+            <div class="header-actions">
+
+                <button class="icon-button" type="button" aria-label="Notifications">
+                    <span>♧</span>
+                    <i class="notification-dot"></i>
                 </button>
+
+                <button class="icon-button" type="button" aria-label="More options">
+                    ⋯
+                </button>
+
             </div>
+
         </header>
 
-        <!-- USER SEARCH -->
-        <div class="search">
+        <!-- SEARCH -->
+        <div class="search-section">
 
-            <input
-                type="text"
-                id="userSearch"
-                placeholder="Search by username..."
-                autocomplete="off"
-            >
+            <div class="search">
 
-            <div id="searchResults" class="search-results"></div>
+                <span class="search-icon">⌕</span>
 
-        </div>
+                <input
+                    type="text"
+                    id="userSearch"
+                    placeholder="Search people by username..."
+                    autocomplete="off"
+                    aria-label="Search users"
+                >
 
-        <!-- DYNAMIC USER PROFILE -->
-        <div class="profile">
+                <div id="searchResults" class="search-results"></div>
 
-            <div class="avatar" id="profileAvatar">T</div>
-
-            <div class="profile-info">
-                <h2 id="profileName">Texzard User</h2>
-                <p id="profileUsername">@username</p>
-                <p>🟢 Online</p>
             </div>
 
         </div>
 
+        <!-- USER PROFILE -->
+        <section class="profile-section">
 
-<!-- CHAT LIST -->
-<div class="chat-list" id="chatList">
+            <div class="profile">
 
-    <div class="chat-list-heading">
-        <h3>Messages</h3>
-        <span id="chatCount">0</span>
-    </div>
+                <div class="avatar profile-avatar" id="profileAvatar">
+                    T
+                    <span class="online-indicator"></span>
+                </div>
 
-    <div id="conversationList">
+                <div class="profile-info">
 
-        <p class="search-status">
-            Your conversations will appear here.
-        </p>
+                    <span class="profile-label">YOUR ACCOUNT</span>
 
-    </div>
+                    <h2 id="profileName">Texzard User</h2>
 
-</div>
+                    <p id="profileUsername">@username</p>
 
+                </div>
 
-        <!-- BOTTOM NAVIGATION -->
-        <footer>
-            <span>🏠</span>
-            <span>💬</span>
-            <span>👥</span>
-            <span>⚙️</span>
-        </footer>
+                <button class="profile-menu" type="button" aria-label="Profile options">
+                    ⋯
+                </button>
 
-    </div>
+            </div>
 
-    <!-- CHAT WINDOW -->
-    <div class="chat-window">
+        </section>
 
-        <div class="chat-header">
+        <!-- CHAT LIST -->
+        <section class="chat-list" id="chatList">
 
-            <div class="chat-user">
-                <div class="avatar">K</div>
+            <div class="chat-list-heading">
 
                 <div>
-                    <h2>Kelvin</h2>
-                    <p>🟢 Online</p>
+                    <span class="section-label">YOUR SPACE</span>
+                    <h3>Messages</h3>
                 </div>
+
+                <span id="chatCount">0</span>
+
             </div>
 
-        </div>
+            <div id="conversationList">
+
+                <p class="search-status">
+                    Your conversations will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SIDEBAR FOOTER -->
+        <footer class="sidebar-footer">
+
+            <button type="button" class="nav-item active" aria-label="Home">
+                <span>⌂</span>
+                <small>Home</small>
+            </button>
+
+            <button type="button" class="nav-item" aria-label="Messages">
+                <span>▤</span>
+                <small>Chats</small>
+            </button>
+
+            <button type="button" class="nav-item" aria-label="Friends">
+                <span>♧</span>
+                <small>People</small>
+            </button>
+
+            <button type="button" class="nav-item" aria-label="Settings">
+                <span>⚙</span>
+                <small>Settings</small>
+            </button>
+
+            <button id="logoutButton" class="nav-item logout-button" type="button" aria-label="Logout">
+                <span>↪</span>
+                <small>Logout</small>
+            </button>
+
+        </footer>
+
+    </aside>
+
+
+    <!-- MAIN CHAT AREA -->
+    <main class="chat-window">
+
+        <!-- CHAT HEADER -->
+        <header class="chat-header">
+
+            <div class="chat-user">
+
+                <div class="avatar chat-avatar">T</div>
+
+                <div class="chat-user-info">
+                    <h2>Welcome to Texzard</h2>
+                    <p>Connect. Chat. Share.</p>
+                </div>
+
+            </div>
+
+            <div class="chat-header-actions">
+
+                <button type="button" class="icon-button" aria-label="Search conversation">
+                    ⌕
+                </button>
+
+                <button type="button" class="icon-button" aria-label="More chat options">
+                    ⋯
+                </button>
+
+            </div>
+
+        </header>
+
 
         <!-- MESSAGES -->
-        <div class="messages" id="messages">
+        <section class="messages" id="messages" aria-live="polite">
 
             <div class="message received">
-                <div class="message-text">Hey Faith 👋</div>
+                <div class="message-text">Hey! 👋</div>
                 <div class="message-time">10:20 AM</div>
             </div>
 
             <div class="message received">
-                <div class="message-text">Welcome to Texzard 🚀</div>
+                <div class="message-text">
+                    Welcome to Texzard. Your conversations start here! ⚡
+                </div>
                 <div class="message-time">10:21 AM</div>
             </div>
 
-        </div>
+        </section>
+
 
         <!-- REPLY PREVIEW -->
         <div id="replyPreview" class="reply-preview">
@@ -127,50 +213,75 @@
                 <p id="replyText"></p>
             </div>
 
-            <button id="cancelReply">✖</button>
+            <button id="cancelReply" type="button" aria-label="Cancel reply">
+                ✕
+            </button>
 
         </div>
 
-        <!-- MESSAGE INPUT -->
+
+        <!-- MESSAGE COMPOSER -->
         <div class="message-box">
 
-            <button id="emojiButton" class="emoji-button">😊</button>
+            <button
+                id="emojiButton"
+                class="emoji-button"
+                type="button"
+                aria-label="Open emoji picker"
+            >
+                ☺
+            </button>
 
             <input
                 type="text"
                 id="messageInput"
-                placeholder="Type a message..."
+                placeholder="Write a message..."
+                autocomplete="off"
+                aria-label="Message"
             >
 
-            <button id="sendButton">➤</button>
+            <button
+                id="sendButton"
+                type="button"
+                aria-label="Send message"
+            >
+                ➤
+            </button>
 
         </div>
 
-    </div>
+        <div class="composer-caption">
+            <span>⚡</span> Messages made better with Texzard
+        </div>
+
+    </main>
 
 </div>
 
-<!-- LOGOUT CONFIRMATION MODAL -->
+
+<!-- LOGOUT MODAL -->
 <div id="logoutModal" class="logout-modal">
 
-    <div class="logout-modal-content">
+    <div class="logout-modal-content" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
 
-        <div class="logout-modal-icon">⚡</div>
+        <div class="logout-modal-icon">ϟ</div>
 
-        <h2>Leaving Texzard?</h2>
+        <span class="modal-eyebrow">ACCOUNT SESSION</span>
+
+        <h2 id="logoutTitle">Leaving Texzard?</h2>
 
         <p>
-            Are you sure you want to log out of your account?
-            You can always come back!
+            Are you sure you want to log out?
+            You can sign back in whenever you return.
         </p>
 
         <div class="logout-modal-buttons">
 
-            <button id="cancelLogout" class="stay-button">
+            <button id="cancelLogout" class="stay-button" type="button">
                 Stay Logged In
             </button>
 
-            <button id="confirmLogout" class="confirm-logout-button">
+            <button id="confirmLogout" class="confirm-logout-button" type="button">
                 Logout
             </button>
 
@@ -180,22 +291,27 @@
 
 </div>
 
+
 <!-- DELETE MESSAGE MODAL -->
 <div id="deleteModal" class="modal">
 
-    <div class="modal-content">
+    <div class="modal-content" role="dialog" aria-modal="true">
 
-        <h2>Delete Message</h2>
+        <div class="modal-warning-icon">!</div>
 
-        <p>Are you sure you want to delete this message?</p>
+        <h2>Delete Message?</h2>
+
+        <p>
+            Are you sure you want to delete this message?
+        </p>
 
         <div class="modal-buttons">
 
-            <button id="cancelDelete" class="secondary-btn">
+            <button id="cancelDelete" class="secondary-btn" type="button">
                 Cancel
             </button>
 
-            <button id="confirmDelete" class="danger-btn">
+            <button id="confirmDelete" class="danger-btn" type="button">
                 Delete
             </button>
 
@@ -210,8 +326,16 @@
 <div id="emojiPicker" class="emoji-picker">
 
     <div class="emoji-header">
-        <h3>Choose an emoji</h3>
-        <button id="closeEmojiPicker" type="button">✕</button>
+
+        <div>
+            <span class="section-label">EXPRESS YOURSELF</span>
+            <h3>Choose an emoji</h3>
+        </div>
+
+        <button id="closeEmojiPicker" type="button" aria-label="Close emoji picker">
+            ✕
+        </button>
+
     </div>
 
     <input
@@ -219,9 +343,11 @@
         id="emojiSearch"
         class="emoji-search"
         placeholder="Search emojis..."
+        aria-label="Search emojis"
     >
 
     <div class="emoji-categories">
+
         <button type="button" data-category="smileys">😀</button>
         <button type="button" data-category="hearts">❤️</button>
         <button type="button" data-category="gestures">👍</button>
@@ -229,6 +355,7 @@
         <button type="button" data-category="food">🍕</button>
         <button type="button" data-category="activities">⚽</button>
         <button type="button" data-category="symbols">💡</button>
+
     </div>
 
     <div id="emojiGrid" class="emoji-grid">
@@ -311,12 +438,12 @@
         </section>
 
     </div>
+
 </div>
 
-<!-- JAVASCRIPT -->
+
+<!-- SCRIPTS -->
 <script src="http://localhost:5000/socket.io/socket.io.js"></script>
-
-
 <script src="js/dashboard.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/userSearch.js"></script>

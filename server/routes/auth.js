@@ -4,6 +4,7 @@ const router = express.Router();
 
 const db = require("../database");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
 const sendVerificationEmail = require("../emails/mailer");
 const generateVerificationCode = require("../utils/codeGenerator");
@@ -200,6 +201,7 @@ router.post("/verify", async (req, res) => {
 // LOGIN USER
 // ================================
 
+
 router.post("/login", async (req, res) => {
 
     const { email, password } = req.body || {};
@@ -207,6 +209,15 @@ router.post("/login", async (req, res) => {
     if (!email || !password) {
         return res.status(400).json({
             message: "Please enter your email and password"
+        });
+    }
+
+    // Make sure the JWT secret exists
+    if (!process.env.JWT_SECRET) {
+        console.error("JWT_SECRET is missing from .env");
+
+        return res.status(500).json({
+            message: "Server authentication is not configured"
         });
     }
 
@@ -237,9 +248,21 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        // Create a secure login token
+        const token = jwt.sign(
+            {
+                sub: String(user.id)
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "1h"
+            }
+        );
+
         return res.json({
             success: true,
             message: "Login successful!",
+            token: token,
             user: {
                 id: user.id,
                 fullname: user.fullname,
@@ -259,6 +282,7 @@ router.post("/login", async (req, res) => {
     }
 
 });
+
 
 
 // ================================
