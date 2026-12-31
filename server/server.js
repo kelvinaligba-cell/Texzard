@@ -35,8 +35,9 @@ const allowedOrigins = [
     "http://localhost:5500",
     "http://127.0.0.1:5500",
     "http://localhost:5501",
-    "http://127.0.0.1:5501"
-];
+    "http://127.0.0.1:5501",
+    process.env.FRONTEND_URL
+].filter(Boolean);
 
 const corsOptions = {
     origin: allowedOrigins,
@@ -271,7 +272,7 @@ server.on("error", (error) => {
 // START SERVER
 // ======================================
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
     console.log("----------------------------------");
     console.log("⚡ TEXZARD SERVER STARTED");
     console.log("----------------------------------");
