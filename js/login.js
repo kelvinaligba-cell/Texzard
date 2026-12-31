@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let toastTimer = null;
     let isLoggingIn = false;
 
-    const API_URL = "http://localhost:5000/api/auth/login";
+    const API_URL = "https://texzard-server.onrender.com/api/auth/login";
 
     // ======================================
     // TOAST NOTIFICATION

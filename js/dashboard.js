@@ -69,7 +69,7 @@ let activeChatUser = null;
 let replyMessage = null;
 let messageToDelete = null;
 
-const API_URL = "http://localhost:5000/api/messages";
+const API_URL = "https://texzard-server.onrender.com/api/messages";
 
 
 
@@ -78,7 +78,7 @@ const API_URL = "http://localhost:5000/api/messages";
 // JWT AUTHENTICATION
 // =============================================
 
-const socket = io("http://localhost:5000", {
+const socket = io("https://texzard-server.onrender.com", {
     auth: {
         token: authToken
     }

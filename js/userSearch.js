@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let searchTimer;
 
-    const API_URL = "http://localhost:5000/api/users/search";
+    const API_URL = "https://texzard-server.onrender.com/api/users/search";
 
 
     // ======================================
